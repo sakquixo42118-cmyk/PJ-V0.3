@@ -1,0 +1,5 @@
+根据以下 StateStageInput 生成完整 UserStateCard：
+
+${state_input_json}
+
+必须包含：conversation_id、turn_id、previous_turn_id、schema_version、dialogue_summary、state_update_type、problem_summary、emotion、emotion_intensity、need、support_stage、risk_level、risk_signals、evidence、unknowns、carried_over_facts、new_evidence、revised_fields、open_questions、risk_memory、confidence、practical_urgency、real_world_consequence、consequence_domain、actionability。

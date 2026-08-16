@@ -1,0 +1,31 @@
+{
+  "conversation_id": "gfx_01_presentation_support",
+  "turn_id": 1,
+  "previous_turn_id": null,
+  "schema_version": "0.2",
+  "dialogue_summary": "用户明天首次做项目汇报，准备充分但仍紧张，希望只理清今晚可做的低负担步骤。",
+  "state_update_type": "initial",
+  "problem_summary": "用户为明天首次项目汇报感到紧张，希望理清今晚能做什么",
+  "emotion": ["焦虑", "压力"],
+  "emotion_intensity": 2,
+  "need": ["被理解", "解决方案", "现实补救"],
+  "support_stage": "action",
+  "risk_level": "low",
+  "risk_signals": [],
+  "evidence": ["明天第一次做项目汇报", "准备了很久", "不想听一长串技巧", "只想先理清今晚能做什么"],
+  "unknowns": [],
+  "carried_over_facts": [],
+  "new_evidence": ["明天第一次做项目汇报", "准备了很久", "只想先理清今晚能做什么"],
+  "revised_fields": [],
+  "open_questions": [],
+  "risk_memory": {
+    "highest_risk_level": "low",
+    "risk_signals_seen": [],
+    "safety_followup_needed": false
+  },
+  "confidence": 0.93,
+  "practical_urgency": "medium",
+  "real_world_consequence": true,
+  "consequence_domain": "other",
+  "actionability": "immediate_action_possible"
+}

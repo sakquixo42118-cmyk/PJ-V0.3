@@ -1,0 +1,5 @@
+根据以下 BehaviorStageInput 生成完整 BehaviorResponseCard：
+
+${behavior_input_json}
+
+必须包含：conversation_id、turn_id、schema_version、text_response、tone_style、strategy_realization、follow_up_question_count、facial_expression、action、safety_message_used、uses_previous_context、context_used。

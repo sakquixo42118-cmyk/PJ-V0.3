@@ -1,0 +1,34 @@
+id = "baseline_v026"
+description = "v0.2.6-compatible four-stage live profile in the modular v0.3 core"
+pipeline_variant = "four_stage"
+contract_bundle = "multiturn_v021_practical_v024"
+reference_set_version = "esconv_sample_v01"
+
+[providers]
+state = "llm"
+strategy = "llm"
+behavior = "llm"
+evaluation = "diagnostic_v022"
+
+[prompts]
+state = "state.v026_compat"
+strategy = "strategy.v026_evidence_grounded"
+behavior = "behavior.v026_adaptive"
+evaluation = "evaluation.v022_diagnostic"
+
+[response_policy]
+detail_level = "balanced"
+question_budget = 1
+minimum_information_chars = 160
+hard_max_chars = 520
+retry_on_short_response = true
+
+[memory_policy]
+recent_turns = 3
+preserve_risk_memory = true
+support_record = false
+
+[retry_policy]
+max_attempts = 2
+retry_parse_failure = true
+retry_contract_failure = true

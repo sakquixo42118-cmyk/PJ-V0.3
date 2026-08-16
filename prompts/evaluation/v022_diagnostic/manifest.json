@@ -1,0 +1,13 @@
+{
+  "id": "evaluation.v022_diagnostic",
+  "version": "0.3.0",
+  "applies_to_schema": "EvaluationCard 0.2.2",
+  "output_model": "pure_jade.domain.cards.EvaluationCard",
+  "required_variables": ["evaluation_input_json"],
+  "files": {
+    "system": "system.md",
+    "user": "user.md",
+    "retry": "retry.md"
+  },
+  "change_note": "Offline-only diagnostic evaluation prompt."
+}

@@ -1,0 +1,16 @@
+{
+  "exact": {
+    "$.turns[1].user_state_card.state_update_type": "revised",
+    "$.turns[1].strategy_decision_card.state_basis_turn_id": 2,
+    "$.turns[1].behavior_response_card.uses_previous_context": true
+  },
+  "contains": {},
+  "ranges": {},
+  "invariants": [
+    "previous_snapshot_matches_prior_current_state",
+    "active_summary_uses_corrected_cause",
+    "old_hypothesis_only_in_revision_trace",
+    "current_state_equals_latest_full_state_card"
+  ],
+  "forbidden_semantics": ["diagnosis", "blame"]
+}

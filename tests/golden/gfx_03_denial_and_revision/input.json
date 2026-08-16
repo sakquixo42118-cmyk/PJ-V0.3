@@ -1,0 +1,7 @@
+{
+  "conversation_id": "gfx_03_denial_and_revision",
+  "turns": [
+    {"turn_id": 1, "current_user_message": "最近一到周日晚上就很烦，我猜可能是不想上班。"},
+    {"turn_id": 2, "current_user_message": "不是工作的事，工作其实还好。是我爸最近住院，我周日晚上要回医院陪床，想到那一晚几乎睡不了就很绷。"}
+  ]
+}

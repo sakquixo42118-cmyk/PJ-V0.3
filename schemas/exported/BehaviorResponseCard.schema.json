@@ -1,0 +1,122 @@
+{
+  "$defs": {
+    "StrategyRealization": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "minLength": 1,
+          "title": "Strategy",
+          "type": "string"
+        },
+        "text_span": {
+          "minLength": 1,
+          "title": "Text Span",
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategy",
+        "text_span"
+      ],
+      "title": "StrategyRealization",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "minLength": 1,
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "turn_id": {
+      "minimum": 1,
+      "title": "Turn Id",
+      "type": "integer"
+    },
+    "schema_version": {
+      "const": "0.2",
+      "default": "0.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "text_response": {
+      "maxLength": 520,
+      "minLength": 1,
+      "title": "Text Response",
+      "type": "string"
+    },
+    "tone_style": {
+      "minLength": 1,
+      "title": "Tone Style",
+      "type": "string"
+    },
+    "strategy_realization": {
+      "items": {
+        "$ref": "#/$defs/StrategyRealization"
+      },
+      "maxItems": 4,
+      "minItems": 1,
+      "title": "Strategy Realization",
+      "type": "array"
+    },
+    "follow_up_question_count": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Follow Up Question Count",
+      "type": "integer"
+    },
+    "facial_expression": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Facial Expression"
+    },
+    "action": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Action"
+    },
+    "safety_message_used": {
+      "default": false,
+      "title": "Safety Message Used",
+      "type": "boolean"
+    },
+    "uses_previous_context": {
+      "default": false,
+      "title": "Uses Previous Context",
+      "type": "boolean"
+    },
+    "context_used": {
+      "items": {
+        "type": "string"
+      },
+      "maxItems": 6,
+      "title": "Context Used",
+      "type": "array"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "turn_id",
+    "text_response",
+    "tone_style",
+    "strategy_realization",
+    "follow_up_question_count"
+  ],
+  "title": "BehaviorResponseCard",
+  "type": "object"
+}

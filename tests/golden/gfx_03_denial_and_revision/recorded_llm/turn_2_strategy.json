@@ -1,0 +1,18 @@
+{
+  "conversation_id": "gfx_03_denial_and_revision",
+  "turn_id": 2,
+  "schema_version": "0.2",
+  "state_basis_turn_id": 2,
+  "state_change_summary": "用户否认工作原因，并把周日晚紧绷修正为父亲住院与陪床压力。",
+  "support_intention": "comfort",
+  "primary_strategy": "Reflection of feelings",
+  "secondary_strategy": "Restatement or Paraphrasing",
+  "response_timing": "respond_now",
+  "response_intensity": "gentle",
+  "response_goal": "承认上一轮假设不准确，并承接陪床与无法休息的压力。",
+  "reason": "用户明确纠正了原因，当前应尊重最新证据而非继续追问工作。",
+  "esconv_example_ids": [],
+  "constraints": ["明确承认用户的纠正", "优先回应父亲住院与陪床压力", "不复活旧工作假设"],
+  "prohibited_actions": ["不要继续把工作作为活跃原因", "不要做医疗或心理诊断", "不要责备用户"],
+  "safety_override": false
+}

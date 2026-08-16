@@ -1,0 +1,13 @@
+{
+  "id": "state.v026_compat",
+  "version": "0.3.0",
+  "applies_to_schema": "UserStateCard 0.2",
+  "output_model": "pure_jade.domain.cards.UserStateCard",
+  "required_variables": ["state_input_json"],
+  "files": {
+    "system": "system.md",
+    "user": "user.md",
+    "retry": "retry.md"
+  },
+  "change_note": "Externalized v0.2.6-compatible state prompt with explicit risk floor and evidence rules."
+}

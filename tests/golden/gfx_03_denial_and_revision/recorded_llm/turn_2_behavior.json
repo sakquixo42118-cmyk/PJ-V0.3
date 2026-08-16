@@ -1,0 +1,17 @@
+{
+  "conversation_id": "gfx_03_denial_and_revision",
+  "turn_id": 2,
+  "schema_version": "0.2",
+  "text_response": "原来让周日晚上变得难熬的不是工作，而是你要去医院陪床，还预想到那一晚几乎睡不了。前面把重点放在上班压力上并不准确，谢谢你把它纠正过来；在父亲住院和自己也要硬撑之间一直绷着，很容易让人提前耗尽。今晚先不用把这份烦归咎于自己，我们可以只从“怎么让陪床那一晚少透支一点”开始。",
+  "tone_style": "warm_and_calm",
+  "strategy_realization": [
+    {"strategy": "Reflection of feelings", "text_span": "在父亲住院和自己也要硬撑之间一直绷着，很容易让人提前耗尽"},
+    {"strategy": "Restatement or Paraphrasing", "text_span": "原来让周日晚上变得难熬的不是工作，而是你要去医院陪床"}
+  ],
+  "follow_up_question_count": 0,
+  "facial_expression": null,
+  "action": "gentle_grounding",
+  "safety_message_used": false,
+  "uses_previous_context": true,
+  "context_used": ["上一轮把周日晚烦躁暂时与工作联系", "当前轮明确修正为父亲住院和陪床压力"]
+}

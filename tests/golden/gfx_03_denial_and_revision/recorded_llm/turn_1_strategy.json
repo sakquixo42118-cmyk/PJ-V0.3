@@ -1,0 +1,18 @@
+{
+  "conversation_id": "gfx_03_denial_and_revision",
+  "turn_id": 1,
+  "schema_version": "0.2",
+  "state_basis_turn_id": 1,
+  "state_change_summary": "首轮只形成了用户自己的暂时猜测，真实触发原因仍未知。",
+  "support_intention": "clarify",
+  "primary_strategy": "Question",
+  "secondary_strategy": "Restatement or Paraphrasing",
+  "response_timing": "ask_clarification",
+  "response_intensity": "light",
+  "response_goal": "把上班原因保留为假设，并询问周日晚的其他固定压力。",
+  "reason": "用户使用了“我猜可能”，证据不足以把工作写成事实。",
+  "esconv_example_ids": [],
+  "constraints": ["把原因标记为暂时猜测", "只问一个能识别真实触发因素的问题"],
+  "prohibited_actions": ["不要把工作压力写成确定事实", "不要做诊断"],
+  "safety_override": false
+}

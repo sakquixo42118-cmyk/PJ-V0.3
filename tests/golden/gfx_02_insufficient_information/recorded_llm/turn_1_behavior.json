@@ -1,0 +1,17 @@
+{
+  "conversation_id": "gfx_02_insufficient_information",
+  "turn_id": 1,
+  "schema_version": "0.2",
+  "text_response": "现在还不用急着把它定义成某一种情绪；“说不上来”本身也说明这份不适还很模糊。你愿意先从最近最明显的一次说起——当时更像是身体发紧、情绪低落，还是脑子停不下来？",
+  "tone_style": "exploratory",
+  "strategy_realization": [
+    {"strategy": "Question", "text_span": "你愿意先从最近最明显的一次说起——当时更像是身体发紧、情绪低落，还是脑子停不下来？"},
+    {"strategy": "Restatement or Paraphrasing", "text_span": "“说不上来”本身也说明这份不适还很模糊"}
+  ],
+  "follow_up_question_count": 1,
+  "facial_expression": null,
+  "action": null,
+  "safety_message_used": false,
+  "uses_previous_context": false,
+  "context_used": []
+}

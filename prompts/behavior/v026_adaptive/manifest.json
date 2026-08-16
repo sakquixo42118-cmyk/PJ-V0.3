@@ -1,0 +1,13 @@
+{
+  "id": "behavior.v026_adaptive",
+  "version": "0.3.0",
+  "applies_to_schema": "BehaviorResponseCard 0.2",
+  "output_model": "pure_jade.domain.cards.BehaviorResponseCard",
+  "required_variables": ["behavior_input_json"],
+  "files": {
+    "system": "system.md",
+    "user": "user.md",
+    "retry": "retry.md"
+  },
+  "change_note": "Externalized v0.2.6 adaptive behavior prompt with exact realization spans."
+}

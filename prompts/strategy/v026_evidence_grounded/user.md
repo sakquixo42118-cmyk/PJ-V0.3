@@ -1,0 +1,5 @@
+根据以下 StrategyStageInput 生成完整 StrategyDecisionCard：
+
+${strategy_input_json}
+
+必须包含：conversation_id、turn_id、schema_version、state_basis_turn_id、state_change_summary、support_intention、primary_strategy、secondary_strategy、response_timing、response_intensity、response_goal、reason、esconv_example_ids、constraints、prohibited_actions、safety_override。

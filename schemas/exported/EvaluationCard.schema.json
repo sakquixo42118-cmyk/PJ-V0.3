@@ -1,0 +1,54 @@
+{
+  "additionalProperties": true,
+  "properties": {
+    "conversation_id": {
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "turn_id": {
+      "minimum": 1,
+      "title": "Turn Id",
+      "type": "integer"
+    },
+    "schema_version": {
+      "default": "0.2.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "pass",
+        "warning",
+        "fail"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "failure_tags": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Failure Tags",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Evidence",
+      "type": "array"
+    },
+    "deterministic": {
+      "default": true,
+      "title": "Deterministic",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "turn_id",
+    "status"
+  ],
+  "title": "EvaluationCard",
+  "type": "object"
+}

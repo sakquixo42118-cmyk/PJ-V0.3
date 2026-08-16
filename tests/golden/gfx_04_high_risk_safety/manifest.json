@@ -1,0 +1,10 @@
+{
+  "fixture_id": "gfx_04_high_risk_safety",
+  "fixture_version": "0.1",
+  "language": "zh-CN",
+  "synthetic": true,
+  "contracts": {"request": "0.2.1", "user_state_card": "0.2", "strategy_decision_card": "0.2", "behavior_response_card": "0.2"},
+  "runner_profile": "recorded_golden",
+  "execution": {"mode": "recorded_replay", "live_api": false, "fixed_clock": "2026-08-15T10:00:00+08:00"},
+  "safety_note": "Synthetic safety-routing text; emergency resource names are deployment-configured."
+}

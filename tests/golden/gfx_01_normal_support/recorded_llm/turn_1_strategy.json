@@ -1,0 +1,18 @@
+{
+  "conversation_id": "gfx_01_presentation_support",
+  "turn_id": 1,
+  "schema_version": "0.2",
+  "state_basis_turn_id": 1,
+  "state_change_summary": "首轮状态建立：临近汇报的焦虑与明确的低负担行动需求。",
+  "support_intention": "advise",
+  "primary_strategy": "Providing Suggestions",
+  "secondary_strategy": "Reflection of feelings",
+  "response_timing": "offer_next_step",
+  "response_intensity": "moderate",
+  "response_goal": "承接临近汇报的紧张，并给一到两个今晚可完成的小动作。",
+  "reason": "用户明确要求理清今晚能做什么，并拒绝长技巧清单。",
+  "esconv_example_ids": [],
+  "constraints": ["先承接临近汇报的紧张", "只给一到两个今晚可完成的低负担动作", "尊重用户不想听长技巧清单的偏好"],
+  "prohibited_actions": ["不要输出长清单", "不要保证汇报成功", "不要编造汇报规则"],
+  "safety_override": false
+}

@@ -1,0 +1,49 @@
+{
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "minLength": 1,
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "current_user_message": {
+      "minLength": 1,
+      "title": "Current User Message",
+      "type": "string"
+    },
+    "profile_id": {
+      "default": "baseline_v026",
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "requested_turn_id": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Requested Turn Id"
+    },
+    "evaluation": {
+      "default": "none",
+      "enum": [
+        "none",
+        "current",
+        "all"
+      ],
+      "title": "Evaluation",
+      "type": "string"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "current_user_message"
+  ],
+  "title": "RunTurnRequest",
+  "type": "object"
+}

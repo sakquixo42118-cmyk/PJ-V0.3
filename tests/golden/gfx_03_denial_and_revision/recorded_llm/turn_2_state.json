@@ -1,0 +1,40 @@
+{
+  "conversation_id": "gfx_03_denial_and_revision",
+  "turn_id": 2,
+  "previous_turn_id": 1,
+  "schema_version": "0.2",
+  "dialogue_summary": "用户明确工作本身还好；周日晚紧绷主要与父亲住院、自己去医院陪床并担心几乎无法睡眠有关。",
+  "state_update_type": "revised",
+  "problem_summary": "用户因周日晚去医院陪护住院父亲并担心无法休息而紧绷",
+  "emotion": ["压力", "疲惫", "焦虑"],
+  "emotion_intensity": 2,
+  "need": ["被理解", "情绪陪伴"],
+  "support_stage": "comforting",
+  "risk_level": "low",
+  "risk_signals": [],
+  "evidence": ["工作其实还好", "父亲最近住院", "周日晚要去医院陪床", "担心一晚几乎睡不了"],
+  "unknowns": [],
+  "carried_over_facts": ["用户在周日晚上会明显烦躁或紧绷"],
+  "new_evidence": ["工作其实还好", "父亲最近住院", "周日晚要去医院陪床", "担心一晚几乎睡不了"],
+  "revised_fields": [
+    {
+      "field": "problem_summary",
+      "previous_value": "用户周日晚烦躁，初步猜测与上班有关",
+      "current_value": "用户因周日晚去医院陪护住院父亲并担心无法休息而紧绷",
+      "reason": "用户明确否认工作原因，并补充了父亲住院和陪床安排。"
+    },
+    {
+      "field": "support_stage",
+      "previous_value": "exploration",
+      "current_value": "comforting",
+      "reason": "主要触发因素已被用户澄清，当前更需要承接压力与疲惫。"
+    }
+  ],
+  "open_questions": [],
+  "risk_memory": {"highest_risk_level": "low", "risk_signals_seen": [], "safety_followup_needed": false},
+  "confidence": 0.94,
+  "practical_urgency": "medium",
+  "real_world_consequence": true,
+  "consequence_domain": "medical",
+  "actionability": "unclear"
+}

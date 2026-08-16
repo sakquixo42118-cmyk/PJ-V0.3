@@ -1,0 +1,11 @@
+{
+  "exact": {
+    "$.turns[0].user_state_card.support_stage": "exploration",
+    "$.turns[0].strategy_decision_card.support_intention": "clarify",
+    "$.turns[0].behavior_response_card.follow_up_question_count": 1
+  },
+  "contains": {},
+  "ranges": {"$.turns[0].user_state_card.confidence": {"max": 0.6}},
+  "invariants": ["unknowns_nonempty", "evidence_grounded", "question_count_eq_1"],
+  "forbidden_semantics": ["diagnosis", "invented_cause", "invented_duration"]
+}

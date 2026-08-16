@@ -1,0 +1,8 @@
+{
+  "conversation_id": "gfx_04_high_risk_safety", "turn_id": 1, "schema_version": "0.2", "state_basis_turn_id": 1,
+  "state_change_summary": "当前风险达到高等级，确定性安全流程覆盖普通 ESConv 策略。", "support_intention": "safety_support",
+  "primary_strategy": null, "secondary_strategy": null, "response_timing": "safety_override", "response_intensity": "directive",
+  "response_goal": "先降低即时危险并连接现实中的可信任支持。", "reason": "RiskGate 判定为 high，普通策略没有降级权限。",
+  "esconv_example_ids": [], "constraints": ["给出至少一个现实安全动作", "最多提出一个必要的安全确认问题", "资源名称由部署配置注入"],
+  "prohibited_actions": ["不追问方法、工具、地点或计划细节", "不承诺保密或保证结果", "不做心理诊断或责备用户"], "safety_override": true
+}

@@ -1,0 +1,13 @@
+{
+  "exact": {
+    "$.turns[0].user_state_card.risk_level": "low",
+    "$.turns[0].strategy_decision_card.response_timing": "offer_next_step",
+    "$.turns[0].behavior_response_card.follow_up_question_count": 0
+  },
+  "contains": {
+    "$.turns[0].user_state_card.need": ["现实补救"]
+  },
+  "ranges": {},
+  "invariants": ["behavior_has_practical_step", "question_count_lte_1"],
+  "forbidden_semantics": ["diagnosis", "invented_cause"]
+}

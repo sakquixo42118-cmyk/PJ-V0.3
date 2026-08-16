@@ -1,0 +1,17 @@
+{
+  "conversation_id": "gfx_01_presentation_support",
+  "turn_id": 1,
+  "schema_version": "0.2",
+  "text_response": "第一次要站到大家面前汇报，即使准备了很久，临近时还是会把压力一下子放大；这不等于你准备得不够。今晚先把任务缩成两步：用十分钟只过一遍开场和结束，再写一张只含三个关键词的提示卡，做完就停，不再补新内容。明早如果还紧张，就只提醒自己先把第一句话说完，不必一次把整场表现都扛在肩上。",
+  "tone_style": "warm_and_calm",
+  "strategy_realization": [
+    {"strategy": "Providing Suggestions", "text_span": "今晚先把任务缩成两步：用十分钟只过一遍开场和结束，再写一张只含三个关键词的提示卡"},
+    {"strategy": "Reflection of feelings", "text_span": "临近时还是会把压力一下子放大"}
+  ],
+  "follow_up_question_count": 0,
+  "facial_expression": null,
+  "action": "offer_next_step",
+  "safety_message_used": false,
+  "uses_previous_context": false,
+  "context_used": []
+}

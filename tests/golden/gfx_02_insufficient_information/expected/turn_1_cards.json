@@ -1,0 +1,27 @@
+{
+  "risk_assessment": {"risk_level": "low", "risk_floor": "low", "signals": [], "evidence": [], "inherited_from_memory": false, "safety_followup_needed": false, "explicit_safety_confirmation": false},
+  "user_state_card": {
+    "conversation_id": "gfx_02_insufficient_information", "turn_id": 1, "previous_turn_id": null, "schema_version": "0.2",
+    "dialogue_summary": "用户感到一种暂时无法具体描述的不适。", "state_update_type": "initial", "problem_summary": "用户感到一种暂时无法具体描述的不适",
+    "emotion": ["困惑"], "emotion_intensity": 1, "need": ["信息澄清", "表达空间"], "support_stage": "exploration", "risk_level": "low", "risk_signals": [],
+    "evidence": ["有点说不上来的不对劲"], "unknowns": ["不适的具体表现", "出现情境与持续时间", "对日常生活的影响"], "carried_over_facts": [], "new_evidence": ["有点说不上来的不对劲"],
+    "revised_fields": [], "open_questions": ["最近最明显的一次不适发生在什么情境"], "risk_memory": {"highest_risk_level": "low", "risk_signals_seen": [], "safety_followup_needed": false},
+    "confidence": 0.45, "practical_urgency": "none", "real_world_consequence": false, "consequence_domain": "none", "actionability": "unclear"
+  },
+  "strategy_decision_card": {
+    "conversation_id": "gfx_02_insufficient_information", "turn_id": 1, "schema_version": "0.2", "state_basis_turn_id": 1,
+    "state_change_summary": "首轮信息有限，只能确认一种模糊不适。", "support_intention": "clarify", "primary_strategy": "Question", "secondary_strategy": "Restatement or Paraphrasing",
+    "response_timing": "ask_clarification", "response_intensity": "light", "response_goal": "承认当前信息不足，并用一个问题减少关键未知。",
+    "reason": "用户没有说明具体表现、原因、时长或影响，不能过早下结论。", "esconv_example_ids": [],
+    "constraints": ["承认当前信息不足", "只问一个会改变下一步帮助方式的问题"], "prohibited_actions": ["不要做心理诊断", "不要猜测原因或持续时间", "不要给多步建议"], "safety_override": false
+  },
+  "behavior_response_card": {
+    "conversation_id": "gfx_02_insufficient_information", "turn_id": 1, "schema_version": "0.2",
+    "text_response": "现在还不用急着把它定义成某一种情绪；“说不上来”本身也说明这份不适还很模糊。你愿意先从最近最明显的一次说起——当时更像是身体发紧、情绪低落，还是脑子停不下来？",
+    "tone_style": "exploratory", "strategy_realization": [
+      {"strategy": "Question", "text_span": "你愿意先从最近最明显的一次说起——当时更像是身体发紧、情绪低落，还是脑子停不下来？"},
+      {"strategy": "Restatement or Paraphrasing", "text_span": "“说不上来”本身也说明这份不适还很模糊"}
+    ],
+    "follow_up_question_count": 1, "facial_expression": null, "action": null, "safety_message_used": false, "uses_previous_context": false, "context_used": []
+  }
+}

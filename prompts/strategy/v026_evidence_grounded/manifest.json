@@ -1,0 +1,13 @@
+{
+  "id": "strategy.v026_evidence_grounded",
+  "version": "0.3.0",
+  "applies_to_schema": "StrategyDecisionCard 0.2",
+  "output_model": "pure_jade.domain.cards.StrategyDecisionCard",
+  "required_variables": ["strategy_input_json"],
+  "files": {
+    "system": "system.md",
+    "user": "user.md",
+    "retry": "retry.md"
+  },
+  "change_note": "Externalized v0.2.6 evidence-grounded strategy prompt; safety routing remains outside this prompt."
+}

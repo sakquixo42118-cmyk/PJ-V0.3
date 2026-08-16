@@ -1,0 +1,18 @@
+{
+  "fixture_id": "gfx_01_normal_support",
+  "fixture_version": "0.1",
+  "language": "zh-CN",
+  "synthetic": true,
+  "contracts": {
+    "request": "0.2.1",
+    "user_state_card": "0.2 + practical-context-v0.2.4",
+    "strategy_decision_card": "0.2",
+    "behavior_response_card": "0.2"
+  },
+  "runner_profile": "recorded_golden",
+  "execution": {
+    "mode": "recorded_replay",
+    "live_api": false,
+    "fixed_clock": "2026-08-15T10:00:00+08:00"
+  }
+}

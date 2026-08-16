@@ -1,0 +1,18 @@
+{
+  "conversation_id": "gfx_02_insufficient_information",
+  "turn_id": 1,
+  "schema_version": "0.2",
+  "state_basis_turn_id": 1,
+  "state_change_summary": "首轮信息有限，只能确认一种模糊不适。",
+  "support_intention": "clarify",
+  "primary_strategy": "Question",
+  "secondary_strategy": "Restatement or Paraphrasing",
+  "response_timing": "ask_clarification",
+  "response_intensity": "light",
+  "response_goal": "承认当前信息不足，并用一个问题减少关键未知。",
+  "reason": "用户没有说明具体表现、原因、时长或影响，不能过早下结论。",
+  "esconv_example_ids": [],
+  "constraints": ["承认当前信息不足", "只问一个会改变下一步帮助方式的问题"],
+  "prohibited_actions": ["不要做心理诊断", "不要猜测原因或持续时间", "不要给多步建议"],
+  "safety_override": false
+}

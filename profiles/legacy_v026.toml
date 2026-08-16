@@ -1,0 +1,33 @@
+id = "legacy_v026"
+description = "Read-only subprocess adapter for the frozen v0.2.6 baseline"
+pipeline_variant = "legacy_v026"
+contract_bundle = "multiturn_v021_practical_v024"
+
+[providers]
+state = "legacy"
+strategy = "legacy"
+behavior = "legacy"
+evaluation = "legacy"
+
+[prompts]
+state = "state.v026_compat"
+strategy = "strategy.v026_evidence_grounded"
+behavior = "behavior.v026_adaptive"
+evaluation = "evaluation.v022_diagnostic"
+
+[response_policy]
+detail_level = "balanced"
+question_budget = 1
+minimum_information_chars = 160
+hard_max_chars = 520
+retry_on_short_response = true
+
+[memory_policy]
+recent_turns = 3
+preserve_risk_memory = true
+support_record = false
+
+[retry_policy]
+max_attempts = 1
+retry_parse_failure = false
+retry_contract_failure = false

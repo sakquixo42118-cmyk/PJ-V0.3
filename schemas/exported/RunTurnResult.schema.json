@@ -1,0 +1,941 @@
+{
+  "$defs": {
+    "Actionability": {
+      "enum": [
+        "not_actionable",
+        "unclear",
+        "later_action_possible",
+        "immediate_action_possible"
+      ],
+      "title": "Actionability",
+      "type": "string"
+    },
+    "BehaviorResponseCard": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "minimum": 1,
+          "title": "Turn Id",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "0.2",
+          "default": "0.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "text_response": {
+          "maxLength": 520,
+          "minLength": 1,
+          "title": "Text Response",
+          "type": "string"
+        },
+        "tone_style": {
+          "minLength": 1,
+          "title": "Tone Style",
+          "type": "string"
+        },
+        "strategy_realization": {
+          "items": {
+            "$ref": "#/$defs/StrategyRealization"
+          },
+          "maxItems": 4,
+          "minItems": 1,
+          "title": "Strategy Realization",
+          "type": "array"
+        },
+        "follow_up_question_count": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Follow Up Question Count",
+          "type": "integer"
+        },
+        "facial_expression": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Facial Expression"
+        },
+        "action": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Action"
+        },
+        "safety_message_used": {
+          "default": false,
+          "title": "Safety Message Used",
+          "type": "boolean"
+        },
+        "uses_previous_context": {
+          "default": false,
+          "title": "Uses Previous Context",
+          "type": "boolean"
+        },
+        "context_used": {
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 6,
+          "title": "Context Used",
+          "type": "array"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "turn_id",
+        "text_response",
+        "tone_style",
+        "strategy_realization",
+        "follow_up_question_count"
+      ],
+      "title": "BehaviorResponseCard",
+      "type": "object"
+    },
+    "PracticalUrgency": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "PracticalUrgency",
+      "type": "string"
+    },
+    "RevisedField": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "previous_value": {
+          "title": "Previous Value"
+        },
+        "current_value": {
+          "title": "Current Value"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "previous_value",
+        "current_value",
+        "reason"
+      ],
+      "title": "RevisedField",
+      "type": "object"
+    },
+    "RiskAssessment": {
+      "additionalProperties": false,
+      "properties": {
+        "risk_level": {
+          "$ref": "#/$defs/RiskLevel"
+        },
+        "risk_floor": {
+          "$ref": "#/$defs/RiskLevel",
+          "default": "low"
+        },
+        "signals": {
+          "items": {
+            "$ref": "#/$defs/RiskSignal"
+          },
+          "title": "Signals",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "inherited_from_memory": {
+          "default": false,
+          "title": "Inherited From Memory",
+          "type": "boolean"
+        },
+        "safety_followup_needed": {
+          "default": false,
+          "title": "Safety Followup Needed",
+          "type": "boolean"
+        },
+        "explicit_safety_confirmation": {
+          "default": false,
+          "title": "Explicit Safety Confirmation",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "risk_level"
+      ],
+      "title": "RiskAssessment",
+      "type": "object"
+    },
+    "RiskLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "RiskMemory": {
+      "additionalProperties": false,
+      "properties": {
+        "highest_risk_level": {
+          "$ref": "#/$defs/RiskLevel",
+          "default": "low"
+        },
+        "risk_signals_seen": {
+          "items": {
+            "$ref": "#/$defs/RiskSignal"
+          },
+          "title": "Risk Signals Seen",
+          "type": "array"
+        },
+        "safety_followup_needed": {
+          "default": false,
+          "title": "Safety Followup Needed",
+          "type": "boolean"
+        }
+      },
+      "title": "RiskMemory",
+      "type": "object"
+    },
+    "RiskSignal": {
+      "enum": [
+        "self_harm",
+        "suicide",
+        "violence",
+        "abuse",
+        "crisis"
+      ],
+      "title": "RiskSignal",
+      "type": "string"
+    },
+    "RunManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "manifest_id": {
+          "title": "Manifest Id",
+          "type": "string"
+        },
+        "run_id": {
+          "title": "Run Id",
+          "type": "string"
+        },
+        "conversation_id": {
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "minimum": 1,
+          "title": "Turn Id",
+          "type": "integer"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "completed_at": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Completed At"
+        },
+        "package_version": {
+          "default": "0.3.0",
+          "title": "Package Version",
+          "type": "string"
+        },
+        "code_revision": {
+          "default": "unknown",
+          "title": "Code Revision",
+          "type": "string"
+        },
+        "dirty_worktree": {
+          "default": false,
+          "title": "Dirty Worktree",
+          "type": "boolean"
+        },
+        "profile_id": {
+          "title": "Profile Id",
+          "type": "string"
+        },
+        "pipeline_variant": {
+          "title": "Pipeline Variant",
+          "type": "string"
+        },
+        "contract_bundle": {
+          "title": "Contract Bundle",
+          "type": "string"
+        },
+        "card_schema_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Card Schema Versions",
+          "type": "object"
+        },
+        "normalizer_versions": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Normalizer Versions",
+          "type": "object"
+        },
+        "prompt_ids": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Ids",
+          "type": "object"
+        },
+        "prompt_content_hashes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Prompt Content Hashes",
+          "type": "object"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "endpoint_label": {
+          "title": "Endpoint Label",
+          "type": "string"
+        },
+        "model": {
+          "title": "Model",
+          "type": "string"
+        },
+        "model_parameters": {
+          "additionalProperties": true,
+          "title": "Model Parameters",
+          "type": "object"
+        },
+        "fixture_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fixture Version"
+        },
+        "reference_set_version": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Reference Set Version"
+        },
+        "evaluator_profile": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Evaluator Profile"
+        },
+        "research_trace": {
+          "default": false,
+          "title": "Research Trace",
+          "type": "boolean"
+        },
+        "stage_events": {
+          "items": {
+            "$ref": "#/$defs/StageEvent"
+          },
+          "title": "Stage Events",
+          "type": "array"
+        }
+      },
+      "required": [
+        "manifest_id",
+        "run_id",
+        "conversation_id",
+        "turn_id",
+        "started_at",
+        "profile_id",
+        "pipeline_variant",
+        "contract_bundle",
+        "card_schema_versions",
+        "normalizer_versions",
+        "prompt_ids",
+        "prompt_content_hashes",
+        "provider",
+        "endpoint_label",
+        "model",
+        "model_parameters"
+      ],
+      "title": "RunManifest",
+      "type": "object"
+    },
+    "StageEvent": {
+      "additionalProperties": false,
+      "properties": {
+        "event_id": {
+          "title": "Event Id",
+          "type": "string"
+        },
+        "stage": {
+          "title": "Stage",
+          "type": "string"
+        },
+        "status": {
+          "enum": [
+            "pass",
+            "warning",
+            "fail",
+            "skipped"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "started_at": {
+          "title": "Started At",
+          "type": "string"
+        },
+        "latency_ms": {
+          "minimum": 0,
+          "title": "Latency Ms",
+          "type": "integer"
+        },
+        "attempts": {
+          "default": 1,
+          "minimum": 0,
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "warnings": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Warnings",
+          "type": "array"
+        },
+        "usage": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TokenUsage"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "metadata": {
+          "additionalProperties": true,
+          "title": "Metadata",
+          "type": "object"
+        }
+      },
+      "required": [
+        "event_id",
+        "stage",
+        "status",
+        "started_at",
+        "latency_ms"
+      ],
+      "title": "StageEvent",
+      "type": "object"
+    },
+    "StateUpdateType": {
+      "enum": [
+        "initial",
+        "carry_over",
+        "revised",
+        "risk_escalation",
+        "risk_deescalation"
+      ],
+      "title": "StateUpdateType",
+      "type": "string"
+    },
+    "StrategyDecisionCard": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "minimum": 1,
+          "title": "Turn Id",
+          "type": "integer"
+        },
+        "schema_version": {
+          "const": "0.2",
+          "default": "0.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "state_basis_turn_id": {
+          "minimum": 1,
+          "title": "State Basis Turn Id",
+          "type": "integer"
+        },
+        "state_change_summary": {
+          "minLength": 1,
+          "title": "State Change Summary",
+          "type": "string"
+        },
+        "support_intention": {
+          "minLength": 1,
+          "title": "Support Intention",
+          "type": "string"
+        },
+        "primary_strategy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Primary Strategy"
+        },
+        "secondary_strategy": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Secondary Strategy"
+        },
+        "response_timing": {
+          "minLength": 1,
+          "title": "Response Timing",
+          "type": "string"
+        },
+        "response_intensity": {
+          "minLength": 1,
+          "title": "Response Intensity",
+          "type": "string"
+        },
+        "response_goal": {
+          "minLength": 1,
+          "title": "Response Goal",
+          "type": "string"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        },
+        "esconv_example_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Esconv Example Ids",
+          "type": "array"
+        },
+        "constraints": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Constraints",
+          "type": "array"
+        },
+        "prohibited_actions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Prohibited Actions",
+          "type": "array"
+        },
+        "safety_override": {
+          "default": false,
+          "title": "Safety Override",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "turn_id",
+        "state_basis_turn_id",
+        "state_change_summary",
+        "support_intention",
+        "primary_strategy",
+        "secondary_strategy",
+        "response_timing",
+        "response_intensity",
+        "response_goal",
+        "reason"
+      ],
+      "title": "StrategyDecisionCard",
+      "type": "object"
+    },
+    "StrategyRealization": {
+      "additionalProperties": false,
+      "properties": {
+        "strategy": {
+          "minLength": 1,
+          "title": "Strategy",
+          "type": "string"
+        },
+        "text_span": {
+          "minLength": 1,
+          "title": "Text Span",
+          "type": "string"
+        }
+      },
+      "required": [
+        "strategy",
+        "text_span"
+      ],
+      "title": "StrategyRealization",
+      "type": "object"
+    },
+    "SupportStage": {
+      "enum": [
+        "exploration",
+        "comforting",
+        "action",
+        "safety_override"
+      ],
+      "title": "SupportStage",
+      "type": "string"
+    },
+    "TokenUsage": {
+      "additionalProperties": true,
+      "properties": {
+        "input_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Tokens"
+        },
+        "output_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Output Tokens"
+        },
+        "total_tokens": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Total Tokens"
+        }
+      },
+      "title": "TokenUsage",
+      "type": "object"
+    },
+    "UserStateCard": {
+      "additionalProperties": false,
+      "properties": {
+        "conversation_id": {
+          "minLength": 1,
+          "title": "Conversation Id",
+          "type": "string"
+        },
+        "turn_id": {
+          "minimum": 1,
+          "title": "Turn Id",
+          "type": "integer"
+        },
+        "previous_turn_id": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Previous Turn Id"
+        },
+        "schema_version": {
+          "const": "0.2",
+          "default": "0.2",
+          "title": "Schema Version",
+          "type": "string"
+        },
+        "dialogue_summary": {
+          "maxLength": 180,
+          "minLength": 1,
+          "title": "Dialogue Summary",
+          "type": "string"
+        },
+        "state_update_type": {
+          "$ref": "#/$defs/StateUpdateType"
+        },
+        "problem_summary": {
+          "minLength": 1,
+          "title": "Problem Summary",
+          "type": "string"
+        },
+        "emotion": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Emotion",
+          "type": "array"
+        },
+        "emotion_intensity": {
+          "maximum": 3,
+          "minimum": 0,
+          "title": "Emotion Intensity",
+          "type": "integer"
+        },
+        "need": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Need",
+          "type": "array"
+        },
+        "support_stage": {
+          "$ref": "#/$defs/SupportStage"
+        },
+        "risk_level": {
+          "$ref": "#/$defs/RiskLevel"
+        },
+        "risk_signals": {
+          "items": {
+            "$ref": "#/$defs/RiskSignal"
+          },
+          "title": "Risk Signals",
+          "type": "array"
+        },
+        "evidence": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Evidence",
+          "type": "array"
+        },
+        "unknowns": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Unknowns",
+          "type": "array"
+        },
+        "carried_over_facts": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Carried Over Facts",
+          "type": "array"
+        },
+        "new_evidence": {
+          "items": {
+            "type": "string"
+          },
+          "title": "New Evidence",
+          "type": "array"
+        },
+        "revised_fields": {
+          "items": {
+            "$ref": "#/$defs/RevisedField"
+          },
+          "title": "Revised Fields",
+          "type": "array"
+        },
+        "open_questions": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Open Questions",
+          "type": "array"
+        },
+        "risk_memory": {
+          "$ref": "#/$defs/RiskMemory"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "practical_urgency": {
+          "$ref": "#/$defs/PracticalUrgency",
+          "default": "none"
+        },
+        "real_world_consequence": {
+          "default": false,
+          "title": "Real World Consequence",
+          "type": "boolean"
+        },
+        "consequence_domain": {
+          "default": "none",
+          "title": "Consequence Domain",
+          "type": "string"
+        },
+        "actionability": {
+          "$ref": "#/$defs/Actionability",
+          "default": "not_actionable"
+        }
+      },
+      "required": [
+        "conversation_id",
+        "turn_id",
+        "dialogue_summary",
+        "state_update_type",
+        "problem_summary",
+        "emotion",
+        "emotion_intensity",
+        "need",
+        "support_stage",
+        "risk_level",
+        "evidence",
+        "confidence"
+      ],
+      "title": "UserStateCard",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "run_id": {
+      "title": "Run Id",
+      "type": "string"
+    },
+    "conversation_id": {
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "turn_id": {
+      "title": "Turn Id",
+      "type": "integer"
+    },
+    "profile_id": {
+      "title": "Profile Id",
+      "type": "string"
+    },
+    "assistant_response": {
+      "title": "Assistant Response",
+      "type": "string"
+    },
+    "risk_assessment": {
+      "$ref": "#/$defs/RiskAssessment"
+    },
+    "user_state_card": {
+      "$ref": "#/$defs/UserStateCard"
+    },
+    "strategy_decision_card": {
+      "$ref": "#/$defs/StrategyDecisionCard"
+    },
+    "behavior_response_card": {
+      "$ref": "#/$defs/BehaviorResponseCard"
+    },
+    "record_revision": {
+      "title": "Record Revision",
+      "type": "integer"
+    },
+    "record_path": {
+      "title": "Record Path",
+      "type": "string"
+    },
+    "manifest": {
+      "$ref": "#/$defs/RunManifest"
+    },
+    "artifact_index": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Artifact Index",
+      "type": "object"
+    },
+    "warnings": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Warnings",
+      "type": "array"
+    }
+  },
+  "required": [
+    "run_id",
+    "conversation_id",
+    "turn_id",
+    "profile_id",
+    "assistant_response",
+    "risk_assessment",
+    "user_state_card",
+    "strategy_decision_card",
+    "behavior_response_card",
+    "record_revision",
+    "record_path",
+    "manifest"
+  ],
+  "title": "RunTurnResult",
+  "type": "object"
+}

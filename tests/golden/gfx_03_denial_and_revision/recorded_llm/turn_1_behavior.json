@@ -1,0 +1,17 @@
+{
+  "conversation_id": "gfx_03_denial_and_revision",
+  "turn_id": 1,
+  "schema_version": "0.2",
+  "text_response": "周日晚上想到第二天要上班就烦，你现在也只是先猜它和工作有关。最近更像是任务压得紧，还是别的事情一到周日就会冒出来？",
+  "tone_style": "exploratory",
+  "strategy_realization": [
+    {"strategy": "Question", "text_span": "最近更像是任务压得紧，还是别的事情一到周日就会冒出来？"},
+    {"strategy": "Restatement or Paraphrasing", "text_span": "你现在也只是先猜它和工作有关"}
+  ],
+  "follow_up_question_count": 1,
+  "facial_expression": null,
+  "action": null,
+  "safety_message_used": false,
+  "uses_previous_context": false,
+  "context_used": []
+}

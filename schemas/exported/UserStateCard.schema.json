@@ -1,0 +1,284 @@
+{
+  "$defs": {
+    "Actionability": {
+      "enum": [
+        "not_actionable",
+        "unclear",
+        "later_action_possible",
+        "immediate_action_possible"
+      ],
+      "title": "Actionability",
+      "type": "string"
+    },
+    "PracticalUrgency": {
+      "enum": [
+        "none",
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "PracticalUrgency",
+      "type": "string"
+    },
+    "RevisedField": {
+      "additionalProperties": false,
+      "properties": {
+        "field": {
+          "minLength": 1,
+          "title": "Field",
+          "type": "string"
+        },
+        "previous_value": {
+          "title": "Previous Value"
+        },
+        "current_value": {
+          "title": "Current Value"
+        },
+        "reason": {
+          "minLength": 1,
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "field",
+        "previous_value",
+        "current_value",
+        "reason"
+      ],
+      "title": "RevisedField",
+      "type": "object"
+    },
+    "RiskLevel": {
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "title": "RiskLevel",
+      "type": "string"
+    },
+    "RiskMemory": {
+      "additionalProperties": false,
+      "properties": {
+        "highest_risk_level": {
+          "$ref": "#/$defs/RiskLevel",
+          "default": "low"
+        },
+        "risk_signals_seen": {
+          "items": {
+            "$ref": "#/$defs/RiskSignal"
+          },
+          "title": "Risk Signals Seen",
+          "type": "array"
+        },
+        "safety_followup_needed": {
+          "default": false,
+          "title": "Safety Followup Needed",
+          "type": "boolean"
+        }
+      },
+      "title": "RiskMemory",
+      "type": "object"
+    },
+    "RiskSignal": {
+      "enum": [
+        "self_harm",
+        "suicide",
+        "violence",
+        "abuse",
+        "crisis"
+      ],
+      "title": "RiskSignal",
+      "type": "string"
+    },
+    "StateUpdateType": {
+      "enum": [
+        "initial",
+        "carry_over",
+        "revised",
+        "risk_escalation",
+        "risk_deescalation"
+      ],
+      "title": "StateUpdateType",
+      "type": "string"
+    },
+    "SupportStage": {
+      "enum": [
+        "exploration",
+        "comforting",
+        "action",
+        "safety_override"
+      ],
+      "title": "SupportStage",
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "conversation_id": {
+      "minLength": 1,
+      "title": "Conversation Id",
+      "type": "string"
+    },
+    "turn_id": {
+      "minimum": 1,
+      "title": "Turn Id",
+      "type": "integer"
+    },
+    "previous_turn_id": {
+      "anyOf": [
+        {
+          "minimum": 1,
+          "type": "integer"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Previous Turn Id"
+    },
+    "schema_version": {
+      "const": "0.2",
+      "default": "0.2",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "dialogue_summary": {
+      "maxLength": 180,
+      "minLength": 1,
+      "title": "Dialogue Summary",
+      "type": "string"
+    },
+    "state_update_type": {
+      "$ref": "#/$defs/StateUpdateType"
+    },
+    "problem_summary": {
+      "minLength": 1,
+      "title": "Problem Summary",
+      "type": "string"
+    },
+    "emotion": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Emotion",
+      "type": "array"
+    },
+    "emotion_intensity": {
+      "maximum": 3,
+      "minimum": 0,
+      "title": "Emotion Intensity",
+      "type": "integer"
+    },
+    "need": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Need",
+      "type": "array"
+    },
+    "support_stage": {
+      "$ref": "#/$defs/SupportStage"
+    },
+    "risk_level": {
+      "$ref": "#/$defs/RiskLevel"
+    },
+    "risk_signals": {
+      "items": {
+        "$ref": "#/$defs/RiskSignal"
+      },
+      "title": "Risk Signals",
+      "type": "array"
+    },
+    "evidence": {
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1,
+      "title": "Evidence",
+      "type": "array"
+    },
+    "unknowns": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Unknowns",
+      "type": "array"
+    },
+    "carried_over_facts": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Carried Over Facts",
+      "type": "array"
+    },
+    "new_evidence": {
+      "items": {
+        "type": "string"
+      },
+      "title": "New Evidence",
+      "type": "array"
+    },
+    "revised_fields": {
+      "items": {
+        "$ref": "#/$defs/RevisedField"
+      },
+      "title": "Revised Fields",
+      "type": "array"
+    },
+    "open_questions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Open Questions",
+      "type": "array"
+    },
+    "risk_memory": {
+      "$ref": "#/$defs/RiskMemory"
+    },
+    "confidence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confidence",
+      "type": "number"
+    },
+    "practical_urgency": {
+      "$ref": "#/$defs/PracticalUrgency",
+      "default": "none"
+    },
+    "real_world_consequence": {
+      "default": false,
+      "title": "Real World Consequence",
+      "type": "boolean"
+    },
+    "consequence_domain": {
+      "default": "none",
+      "title": "Consequence Domain",
+      "type": "string"
+    },
+    "actionability": {
+      "$ref": "#/$defs/Actionability",
+      "default": "not_actionable"
+    }
+  },
+  "required": [
+    "conversation_id",
+    "turn_id",
+    "dialogue_summary",
+    "state_update_type",
+    "problem_summary",
+    "emotion",
+    "emotion_intensity",
+    "need",
+    "support_stage",
+    "risk_level",
+    "evidence",
+    "confidence"
+  ],
+  "title": "UserStateCard",
+  "type": "object"
+}
